@@ -1,21 +1,26 @@
-# Twitter Sentiment Analysis & Classification 🐦
+# Sentiment classification with ten example posts
 
-## Overview
-This project analyzes public sentiment from tweets using Natural Language Processing (NLP). It cleans raw text data, visualizes sentiment trends (Positive/Negative/Neutral), and builds a Machine Learning model to classify new tweets automatically.
+[Twitter_Sentiment.ipynb](Twitter_Sentiment.ipynb) follows a short text sample from raw input to a predicted label. All ten examples are written into the notebook. No Twitter account, API key or CSV is needed.
 
-## Features
-* **Data Cleaning:** Regex-based pipeline to remove hashtags, links, and emojis.
-* **Sentiment Scoring:** Uses `TextBlob` to assign polarity scores.
-* **Visualization:** Generates WordClouds and frequency distributions.
-* **Predictive Modeling:** Implements a Naive Bayes Classifier (`MultinomialNB`) to predict sentiment.
+## Follow one example
 
-## Tech Stack
-* **Python**
-* **NLTK / TextBlob** (NLP)
-* **Scikit-Learn** (Machine Learning)
-* **Matplotlib / Seaborn** (Visualization)
+Find the post about the iPhone camera. Compare its original text with `Cleaned_Tweet` to see what happens to the hashtag. Then inspect the TextBlob polarity label and the words left after vectorization.
 
-## How to Run
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
+1. Regular expressions remove mentions, URLs and punctuation.
+2. TextBlob supplies positive, neutral or negative labels. A count plot and word cloud summarize the sample.
+3. CountVectorizer produces word counts for a multinomial Naive Bayes classifier.
+
+## Run
+
+Use an activated Python environment in this directory.
+
+```bash
+python -m pip install -r requirements.txt notebook
+python -m notebook Twitter_Sentiment.ipynb
+```
+
+Run cells in order. The notebook also includes a package installation cell for TextBlob and WordCloud. Skip it if both packages are already available.
+
+## What the score means
+
+The two held-out posts measure agreement with automatic labels on a tiny sample. The vocabulary also sees all ten posts before the split. For a meaningful evaluation, collect independently labelled text, split first and fit the vocabulary on training posts only.
